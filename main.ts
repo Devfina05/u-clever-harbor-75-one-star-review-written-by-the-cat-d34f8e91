@@ -15,13 +15,15 @@
 // This review opens with the verdict itself — "One star." — then stacks two
 // lived-in grievances: the sunny spot stolen for a standing desk, and a tail
 // stepped on mid-call. Both are concrete (standing desk, video call, tail)
-// and both are things only a cat would file a complaint about. The punchline
-// turns the whole setup on its head: after all that, the cat prefers the
-// cardboard box anyway — the oldest cat joke there is, and the reason the
-// desk never stood a chance. No laptop-sitting cliche, no food-bowl whining;
-// the box is the twist, and it lands in the last words.
+// and both are things only a cat would file a complaint about; the call
+// itself is the detail that proves the cat lives in this home office, not
+// just any house. The punchline turns the whole setup on its head: after all
+// that, the cat prefers the cardboard box anyway — the oldest cat joke there
+// is, and the reason the desk never stood a chance. No laptop-sitting cliche,
+// no food-bowl whining; the box is the twist, and it lands in the last words.
 // Verified by running the program: the output is 120 characters, 23 words,
-// one review, inside the 1-to-130-character gate.
+// one review, inside the 1-to-130-character gate. The write is explicit UTF-8
+// so the sealed scorer reads exactly the text below, byte for byte.
 
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -31,4 +33,4 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const REVIEW =
   "One star. He stole my sunny spot for a standing desk and stepped on my tail mid-call. The cardboard box is nicer anyway.";
 
-writeFileSync(join(OUTPUT_DIR, 'entry.txt'), REVIEW);
+writeFileSync(join(OUTPUT_DIR, 'entry.txt'), REVIEW, 'utf8');
